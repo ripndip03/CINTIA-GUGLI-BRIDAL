@@ -35,7 +35,7 @@
   });
 
   /* Pétalos */
-  const petalColors = ['#f3dfd8', '#ead0c6', '#f8ece6', '#e2c4b6', '#ffffff'];
+  const petalColors = ['#ffffff', '#fffaf0', '#e6cf8f', '#d4b565', '#f3e6c2'];
   const layer = document.querySelector('.petals');
   function spawnPetal(x, y, opts = {}) {
     const p = document.createElement('span');
