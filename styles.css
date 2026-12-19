@@ -338,3 +338,16 @@ section { scroll-margin-top: 80px; }
 .steps li:hover .step-num { opacity: 1; }
 .contact-list li { border-bottom-color: var(--blush); }
 .has-cursor .cursor-ring { border-color: var(--taupe); }
+
+/* Monograma CG */
+.brand { display: flex; align-items: center; gap: .9rem; }
+.brand .logo { align-items: flex-start; }
+.monogram { width: 58px; height: 58px; flex: none; overflow: visible; transition: width .3s ease, height .3s ease, transform .6s cubic-bezier(.2,.7,.2,1), filter .4s ease; }
+.site-header.scrolled .monogram { width: 46px; height: 46px; }
+.mono-ring { transform-origin: 50px 50px; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.brand:hover .monogram { transform: scale(1.06); filter: drop-shadow(0 4px 10px rgba(176, 141, 60, .35)); }
+.brand:hover .mono-ring { transform: rotate(180deg); }
+.monogram text { animation: monoIn 1.4s cubic-bezier(.2,.7,.2,1) both; }
+.monogram text + text { animation-delay: .25s; }
+@keyframes monoIn { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 520px) { .brand .logo { display: none; } }
