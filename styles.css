@@ -351,3 +351,10 @@ section { scroll-margin-top: 80px; }
 .monogram text + text { animation-delay: .25s; }
 @keyframes monoIn { from { opacity: 0; transform: translateY(8px); } }
 @media (max-width: 520px) { .brand .logo { display: none; } }
+/* Logo más grande y legible */
+.monogram { width: 84px; height: 84px; }
+.site-header.scrolled .monogram { width: 64px; height: 64px; }
+.brand .logo-name { font-size: 2.1rem; font-weight: 500; background: linear-gradient(120deg, #946f1f, #c9a24f 50%, #85631a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand .logo-sub { font-size: .75rem; font-weight: 500; color: #8f6d22; }
+.site-header { background: rgba(255, 255, 255, .92); backdrop-filter: blur(6px); }
+@media (max-width: 520px) { .monogram { width: 64px; height: 64px; } }
