@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="400" height="400">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -14 120 120" width="400" height="400">
       <defs>
         <linearGradient id="cg-gold" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stop-color="#946f1f"/>
@@ -7,9 +7,17 @@
           <stop offset="1" stop-color="#85631a"/>
         </linearGradient>
       </defs>
-      <g class="mono-ring" fill="none" stroke="url(#cg-gold)">
-        <circle cx="50" cy="50" r="47" stroke-width="1.8"/>
-        <circle cx="50" cy="50" r="43" stroke-width=".9" stroke-dasharray="1.5 2.5"/>
+      <g class="mono-ring" fill="none">
+        <circle cx="50" cy="50" r="45" stroke="url(#cg-gold)" stroke-width="5"/>
+        <circle cx="50" cy="50" r="47.6" stroke="#85631a" stroke-width=".5"/>
+        <circle cx="50" cy="50" r="42.4" stroke="#85631a" stroke-width=".5"/>
+        <path d="M18 22 A 43.5 43.5 0 0 1 40 8" stroke="#fff7dc" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
+      </g>
+      <g class="mono-gem">
+        <path d="M43 6 L45 -1 M57 6 L55 -1 M47 7 L48 1 M53 7 L52 1" stroke="url(#cg-gold)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M40 -3 L44 -9 L56 -9 L60 -3 L50 9 Z" fill="#fffdf6" stroke="url(#cg-gold)" stroke-width="1.1" stroke-linejoin="round"/>
+        <path d="M40 -3 H60 M44 -9 L47 -3 L50 -9 L53 -3 L56 -9 M47 -3 L50 9 L53 -3" fill="none" stroke="url(#cg-gold)" stroke-width=".6" stroke-linejoin="round"/>
+        <path class="mono-spark" d="M66 -11 l1.2 3.3 3.3 1.2 -3.3 1.2 -1.2 3.3 -1.2 -3.3 -3.3 -1.2 3.3 -1.2 z" fill="#c9a24f"/>
       </g>
       <g fill="none" stroke="url(#cg-gold)" stroke-width=".8" stroke-linecap="round">
         <path d="M30 82 C 38 89, 46 91, 50 91 C 54 91, 62 89, 70 82"/>
