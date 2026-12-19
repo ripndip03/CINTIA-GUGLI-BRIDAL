@@ -11,6 +11,49 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Adornos (SVG reutilizables) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <path id="leaf" d="M0 0 C 8 -9, 22 -9, 30 0 C 22 9, 8 9, 0 0 Z"/>
+      <symbol id="branch" viewBox="0 0 220 220">
+        <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+          <path d="M12 208 C 60 160, 110 110, 205 15"/>
+          <use href="#leaf" transform="translate(40 180) rotate(-80)"/>
+          <use href="#leaf" transform="translate(48 172) rotate(10)"/>
+          <use href="#leaf" transform="translate(72 148) rotate(-95)"/>
+          <use href="#leaf" transform="translate(80 140) rotate(-5)"/>
+          <use href="#leaf" transform="translate(104 116) rotate(-100)"/>
+          <use href="#leaf" transform="translate(112 108) rotate(-15)"/>
+          <use href="#leaf" transform="translate(136 84) rotate(-105)"/>
+          <use href="#leaf" transform="translate(144 76) rotate(-20)"/>
+          <use href="#leaf" transform="translate(168 52) rotate(-110)"/>
+          <use href="#leaf" transform="translate(176 44) rotate(-30)"/>
+          <use href="#leaf" transform="translate(200 20) rotate(-60) scale(.7)"/>
+        </g>
+      </symbol>
+      <symbol id="flower" viewBox="-30 -30 60 60">
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <ellipse rx="7" ry="15" cy="-12"/>
+          <ellipse rx="7" ry="15" cy="-12" transform="rotate(72)"/>
+          <ellipse rx="7" ry="15" cy="-12" transform="rotate(144)"/>
+          <ellipse rx="7" ry="15" cy="-12" transform="rotate(216)"/>
+          <ellipse rx="7" ry="15" cy="-12" transform="rotate(288)"/>
+          <circle r="4"/>
+        </g>
+      </symbol>
+      <symbol id="rings" viewBox="0 0 80 50">
+        <g fill="none" stroke="currentColor" stroke-width="1.3">
+          <circle cx="30" cy="30" r="16"/>
+          <circle cx="50" cy="30" r="16"/>
+          <path d="M30 14 l-4 -6 h8 z"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"><span></span></div>
+  <div class="petals" aria-hidden="true"></div>
 
   <header class="site-header" id="top">
     <a class="logo" href="#top">
@@ -34,8 +77,12 @@
     <section class="hero">
       <div class="hero-media" role="img" aria-label="Foto principal de la colección">
         <span class="ph-label">Foto principal</span>
+        <svg class="deco deco-branch-a" data-depth="18"><use href="#branch"/></svg>
+        <svg class="deco deco-flower-a" data-depth="30"><use href="#flower"/></svg>
       </div>
       <div class="hero-content">
+        <svg class="deco deco-branch-b" data-depth="-14"><use href="#branch"/></svg>
+        <svg class="deco deco-flower-b" data-depth="-24"><use href="#flower"/></svg>
         <p class="eyebrow">Colección 2027</p>
         <h1>Vestidos que cuentan<br><em>tu historia</em></h1>
         <p class="hero-text">Diseño y confección a medida para novias que buscan un vestido único, hecho a mano en nuestro atelier.</p>
@@ -48,34 +95,38 @@
 
     <!-- INTRO -->
     <section class="intro">
-      <p class="intro-quote">“Cada novia es distinta. Mi trabajo es escucharla y convertir lo que siente en un vestido.”</p>
+      <svg class="deco deco-intro-l"><use href="#branch"/></svg>
+      <svg class="deco deco-intro-r"><use href="#branch"/></svg>
+      <svg class="intro-rings" aria-hidden="true"><use href="#rings"/></svg>
+      <p class="intro-quote reveal">“Cada novia es distinta. Mi trabajo es escucharla y convertir lo que siente en un vestido.”</p>
       <p class="intro-sign">Cintia Gugli</p>
     </section>
 
     <!-- COLECCIÓN -->
     <section class="collection" id="coleccion">
-      <div class="section-head">
+      <div class="section-head reveal">
+        <div class="divider" aria-hidden="true"><span></span><svg><use href="#rings"/></svg><span></span></div>
         <p class="eyebrow">La colección</p>
         <h2>Encuentra tu estilo</h2>
       </div>
       <div class="grid-collection">
-        <article class="card">
-          <div class="card-media ph-1"><span class="ph-label">Foto</span></div>
+        <article class="reveal card">
+          <div class="card-media tilt ph-1"><span class="ph-label">Foto</span></div>
           <h3>Novias</h3>
           <p>Siluetas clásicas y románticas, encajes y sedas naturales.</p>
         </article>
-        <article class="card">
-          <div class="card-media ph-2"><span class="ph-label">Foto</span></div>
+        <article class="reveal card">
+          <div class="card-media tilt ph-2"><span class="ph-label">Foto</span></div>
           <h3>A medida</h3>
           <p>Un diseño exclusivo creado desde cero, junto a ti.</p>
         </article>
-        <article class="card">
-          <div class="card-media ph-3"><span class="ph-label">Foto</span></div>
+        <article class="reveal card">
+          <div class="card-media tilt ph-3"><span class="ph-label">Foto</span></div>
           <h3>Civil y minimal</h3>
           <p>Líneas limpias y tejidos fluidos para bodas íntimas.</p>
         </article>
-        <article class="card">
-          <div class="card-media ph-4"><span class="ph-label">Foto</span></div>
+        <article class="reveal card">
+          <div class="card-media tilt ph-4"><span class="ph-label">Foto</span></div>
           <h3>Complementos</h3>
           <p>Velos, tocados y capas que completan el look.</p>
         </article>
@@ -86,8 +137,9 @@
     <section class="atelier" id="atelier">
       <div class="atelier-media" role="img" aria-label="Foto del atelier">
         <span class="ph-label">Foto del atelier</span>
+        <svg class="deco deco-atelier"><use href="#branch"/></svg>
       </div>
-      <div class="atelier-text">
+      <div class="atelier-text reveal">
         <p class="eyebrow">El atelier</p>
         <h2>Hecho a mano,<br><em>pensado para ti</em></h2>
         <p>En nuestro atelier cada vestido se patrona, se corta y se cose a mano. Trabajamos con tejidos seleccionados y cuidamos cada detalle, desde el primer boceto hasta la última puntada.</p>
@@ -97,28 +149,29 @@
 
     <!-- EXPERIENCIA -->
     <section class="experience" id="experiencia">
-      <div class="section-head">
+      <div class="section-head reveal">
+        <div class="divider" aria-hidden="true"><span></span><svg><use href="#rings"/></svg><span></span></div>
         <p class="eyebrow">La experiencia</p>
         <h2>Así trabajamos</h2>
       </div>
       <ol class="steps">
         <li>
-          <span class="step-num">01</span>
+          <span class="reveal step-num">01</span>
           <h3>Primera cita</h3>
           <p>Nos conocemos, hablamos de tu boda y te pruebas diferentes estilos.</p>
         </li>
         <li>
-          <span class="step-num">02</span>
+          <span class="reveal step-num">02</span>
           <h3>Diseño</h3>
           <p>Elegimos juntas tejidos, silueta y detalles para tu vestido.</p>
         </li>
         <li>
-          <span class="step-num">03</span>
+          <span class="reveal step-num">03</span>
           <h3>Pruebas</h3>
           <p>Ajustamos el vestido a tu cuerpo en varias pruebas en el atelier.</p>
         </li>
         <li>
-          <span class="step-num">04</span>
+          <span class="reveal step-num">04</span>
           <h3>El gran día</h3>
           <p>Te entregamos tu vestido listo para que solo pienses en disfrutar.</p>
         </li>
@@ -127,22 +180,23 @@
 
     <!-- NOVIAS / TESTIMONIOS -->
     <section class="brides" id="novias">
-      <div class="section-head">
+      <div class="section-head reveal">
+        <div class="divider" aria-hidden="true"><span></span><svg><use href="#rings"/></svg><span></span></div>
         <p class="eyebrow">Nuestras novias</p>
         <h2>Historias reales</h2>
       </div>
       <div class="grid-brides">
-        <figure class="bride">
+        <figure class="reveal bride">
           <div class="bride-media ph-2"><span class="ph-label">Foto novia</span></div>
           <blockquote>“Me sentí la novia más especial del mundo. Cintia entendió exactamente lo que quería.”</blockquote>
           <figcaption>Laura · Septiembre 2026</figcaption>
         </figure>
-        <figure class="bride">
+        <figure class="reveal bride">
           <div class="bride-media ph-3"><span class="ph-label">Foto novia</span></div>
           <blockquote>“Un trato cercano y un vestido perfecto. Volvería a repetir mil veces.”</blockquote>
           <figcaption>Marta · Junio 2026</figcaption>
         </figure>
-        <figure class="bride">
+        <figure class="reveal bride">
           <div class="bride-media ph-1"><span class="ph-label">Foto novia</span></div>
           <blockquote>“Cada prueba fue un momento precioso. Gracias por hacerlo todo tan fácil.”</blockquote>
           <figcaption>Paula · Mayo 2026</figcaption>
@@ -153,6 +207,7 @@
     <!-- CITA -->
     <section class="appointment" id="cita">
       <div class="appointment-text">
+        <svg class="deco deco-cita"><use href="#flower"/></svg>
         <p class="eyebrow">Pide tu cita</p>
         <h2>Empecemos a crear<br><em>tu vestido</em></h2>
         <p>Cuéntanos un poco sobre tu boda y te escribiremos para reservar tu primera cita en el atelier.</p>
@@ -185,6 +240,7 @@
   </main>
 
   <footer class="site-footer">
+    <svg class="footer-rings" aria-hidden="true"><use href="#rings"/></svg>
     <div class="logo">
       <span class="logo-name">Cintia Gugli</span>
       <span class="logo-sub">Bridal</span>
@@ -198,21 +254,6 @@
     <p class="copyright">© 2026 Cintia Gugli Bridal</p>
   </footer>
 
-  <script>
-    const toggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('.nav');
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open);
-    });
-    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      nav.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    }));
-    const header = document.querySelector('.site-header');
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 40);
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
